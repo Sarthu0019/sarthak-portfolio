@@ -1,12 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export", // Enables static HTML export
+  output: "export",
   images: {
-    unoptimized: true, // Disables server-side image optimization
+    unoptimized: true,
   },
-  // UNCOMMENT the line below ONLY if your repo is NOT named "username.github.io"
-  // basePath: "/sarthak-portfolio", 
+  // Tells Next.js to load CSS/JS assets from your GitHub repository subpath
+  basePath: "/sarthak-portfolio",
+  assetPrefix: "/sarthak-portfolio",
 };
 
 export default nextConfig;
