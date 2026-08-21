@@ -7,6 +7,13 @@ export interface ProfileLink {
   badge?: string;
 }
 
+export interface TrackExperience {
+  role: string;
+  company: string;
+  period: string;
+  bullets: string[];
+}
+
 export interface ResumeTrack {
   id: string;
   label: string;
@@ -14,7 +21,8 @@ export interface ResumeTrack {
   pdfUrl: string;
   summary: string;
   coreTech: string[];
-  keyHighlights: string[];
+  keyHighlights?: string[];
+  experience?: TrackExperience[]; // <--- Required to resolve the build error
 }
 
 export interface FeaturedProject {
@@ -43,8 +51,8 @@ export const PORTFOLIO_CONFIG = {
   developer: {
     name: "Sarthak Mushrif",
     title: "Software Engineer & Systems Architect",
-    email: "sarthak.mushrif@gmail.com", // Replace with your exact preferred email
-    githubUsername: "sarthakmushrif", // Replace with your exact GitHub username
+    email: "sarthmu0019@gmail.com", 
+    githubUsername: "Sarthu0019", 
     specialties: ["Database Systems", "Distributed Middleware", "Cloud Infrastructure", "Backend Java & SQL"],
     status: "Available for High-Impact Engineering Roles",
   },
