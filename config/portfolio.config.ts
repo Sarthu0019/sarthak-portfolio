@@ -58,10 +58,56 @@ export const PORTFOLIO_CONFIG = {
 
   resumeTracks: [
     {
+      id: "full-stack",
+      label: "Full-Stack Software Engineering",
+      roleTitle: "Full-Stack Software Engineer",
+      pdfUrl: "/sarthak-portfolio/resumes/Sarthak_Mushrif_Software_Engineer.pdf",
+      summary: "Production engineering background spanning distributed database middleware, microservices migration, reactive frontends, and high-volume financial data pipelines.",
+      coreTech: ["Java", "Spring Boot", "PostgreSQL", "SQL Server", "Angular / RxJS", "Next.js", "TypeScript", "Kafka", "AWS", "Docker"],
+      experience: [
+        {
+          role: "Software Engineer",
+          company: "Binghamton University",
+          period: "January 2025 – Present",
+          bullets: [
+            "Architected a distributed database proxy in Java and Netty to route queries across sharded PostgreSQL RDS instances, processing up to 12,000 TPS during peak loads.",
+            "Developed a deterministic SQL parser using ANTLR4 to generate abstract syntax trees, enabling precise query routing without adding significant memory overhead.",
+            "Mitigated 2PC participant lock risks by persisting coordinator state metadata in DynamoDB, enabling automated transaction rollbacks if the primary coordinator node crashed before the commit phase.",
+            "Resolved Netty event loop thread exhaustion under high connection churn by isolating blocking database I/O into dedicated worker pools, dropping P99 query latency by 40%.",
+            "Built an offline execution plan analyzer to parse slow query logs and recommend index modifications deterministically, intentionally avoiding automated DDL execution to prevent production table locks.",
+            "Implemented Raft consensus to manage proxy node leader election, maintaining control plane availability during simulated AWS availability zone degradation."
+          ]
+        },
+        {
+          role: "Software Engineer - Investment Management",
+          company: "Yardi Systems",
+          period: "July 2022 – August 2023",
+          bullets: [
+            "Processed 2.5 million daily financial records by engineering fault-tolerant Java pipelines. Implementing idempotent synchronization logic increased data throughput by 65%.",
+            "Architected single-page Angular dashboards with RxJS observables to replace legacy SSRS reporting, pulling real-time ledger telemetry from Java Spring Boot APIs.",
+            "Resolved distributed deadlocks across several multi-terabyte SQL Server databases scaling to millions of rows. Refactored execution plans and restructured transaction isolation levels.",
+            "Built custom Java health-check probes. This financial-domain integrity monitoring caught backend inconsistencies before production deployment and dropped system downtime by 20%."
+          ]
+        },
+        {
+          role: "Software Engineer",
+          company: "Hubcity Software",
+          period: "August 2021 – May 2022",
+          bullets: [
+            "Dismantled a legacy financial monolith using the Strangler Fig pattern, routing live traffic to isolated Spring Boot microservices with zero dropped sessions during the three-month cutover.",
+            "Solved out-of-order transaction processing by binding Kafka topic partitions to specific client IDs, forcing strict chronological execution and isolating malformed payloads into Dead Letter Queues.",
+            "Prevented catastrophic PostgreSQL connection starvation on AWS RDS during end-of-month reporting spikes by implementing PgBouncer and replacing heavy ORM joins with asynchronous materialized views.",
+            "Built the Angular administrative portal from scratch using NgRx for strict state immutability, preventing client-side memory leaks while rendering grids of 50,000+ financial records through virtual scrolling.",
+            "Replaced high-risk manual EC2 updates with a zero-downtime Jenkins CI/CD pipeline using immutable Docker artifacts and AWS target group swapping, establishing instantaneous one-click rollback capabilities during failed production cutovers."
+          ]
+        }
+      ]
+    },
+    {
       id: "database-systems",
       label: "DB & Distributed Systems",
       roleTitle: "Database & Systems Engineer",
-      pdfUrl: "/resumes/Sarthak_Mushrif_Database_Systems.pdf",
+      pdfUrl: "public\resumes\Sarthak_Mushrif_Database_Systems.pdf",
       summary: "Specialized in distributed database middleware, query engine tuning, custom sharding proxies, and high-throughput transactional database administration.",
       coreTech: ["PostgreSQL", "IsoShard Proxy", "SQL Engine Tuning", "Java", "Distributed Consensus", "MongoDB", "C / xv6"],
       keyHighlights: [
@@ -74,26 +120,13 @@ export const PORTFOLIO_CONFIG = {
       id: "cloud-infra",
       label: "Cloud Architecture & AWS",
       roleTitle: "Cloud & Infrastructure Engineer",
-      pdfUrl: "/resumes/Sarthak_Mushrif_Cloud_Architecture.pdf",
-      summary: "Focused on designing highly available AWS cloud environments, automated deployment pipelines, containerized microservices, and infrastructure cost optimization.",
+      pdfUrl: "/sarthak-portfolio/resumes/Sarthak_Mushrif_Cloud_Architecture.pdf",
+      summary: "Focused on designing highly available AWS cloud environments, automated deployment pipelines, containerized microservices, and infrastructure cost reduction.",
       coreTech: ["AWS (EC2, S3, RDS)", "Docker", "Terraform", "CI/CD Pipelines", "Distributed Tracing", "PostgreSQL"],
       keyHighlights: [
         "Architected scalable cloud environments leveraging AWS compute, storage, and database services.",
         "Containerized distributed backend services using Docker and configured continuous deployment pipelines.",
-        "Monitored and optimized cloud asset utilization to maintain strict operational performance SLA metrics."
-      ]
-    },
-    {
-      id: "full-stack",
-      label: "Full-Stack Software Engineering",
-      roleTitle: "Full-Stack Software Engineer",
-      pdfUrl: "/resumes/Sarthak_Mushrif_Software_Engineer.pdf",
-      summary: "End-to-end software development expertise spanning core Java enterprise systems, robust relational database backends, and responsive modern frontend interfaces.",
-      coreTech: ["Java", "TypeScript", "Next.js", "Tailwind CSS", "REST APIs", "PostgreSQL", "Git / GitHub"],
-      keyHighlights: [
-        "Engineered scalable enterprise web services using modern backend frameworks and database architectures.",
-        "Developed interactive, performance-focused user interfaces with Next.js, Tailwind CSS, and state management.",
-        "Collaborated on full lifecycle software deliverables with rigorous source control and dynamic testing."
+        "Monitored and maintained cloud asset utilization to preserve operational performance SLA metrics."
       ]
     }
   ] as ResumeTrack[],

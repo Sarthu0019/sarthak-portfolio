@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { PORTFOLIO_CONFIG, ResumeTrack } from "@/config/portfolio.config";
-import { Download, CheckCircle2, Layers, Cpu, FileText, ExternalLink } from "lucide-react";
+import { Download, CheckCircle2, Layers, Cpu, FileText, ExternalLink, Briefcase, Calendar } from "lucide-react";
 
 export default function ResumeSwitcher() {
   const [activeTrackId, setActiveTrackId] = useState<string>(
@@ -52,17 +52,17 @@ export default function ResumeSwitcher() {
 
       {/* Main Track Detail Card */}
       <div className="bg-zinc-950/80 backdrop-blur-2xl border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-        {/* Subtle background glow overlay */}
+        {/* Ambient glow */}
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start relative z-10">
           
-          {/* Left Column: Role Details & Core Summary */}
+          {/* Left Column: Role Details & Full Experience History */}
           <div className="lg:col-span-2 space-y-6">
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <span className="text-xs font-mono text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-1 rounded">
-                  Target Role
+                  Target Track
                 </span>
                 <h3 className="text-2xl font-bold text-white">{activeTrack.roleTitle}</h3>
               </div>
@@ -71,24 +71,64 @@ export default function ResumeSwitcher() {
               </p>
             </div>
 
-            {/* Key Technical Highlights */}
-            <div className="space-y-3 pt-2">
-              <h4 className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
-                Engineering Highlights & Capabilities
-              </h4>
-              <div className="space-y-2.5">
-                {activeTrack.keyHighlights.map((highlight, idx) => (
-                  <div key={idx} className="flex items-start gap-3 bg-white/[0.02] border border-white/5 p-3 rounded-xl">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <p className="text-xs sm:text-sm text-zinc-300">{highlight}</p>
-                  </div>
-                ))}
+            {/* Detailed Production Experience (if present on active track) */}
+            {activeTrack.experience && activeTrack.experience.length > 0 ? (
+              <div className="space-y-6 pt-2">
+                <h4 className="text-xs font-mono text-zinc-400 uppercase tracking-wider flex items-center gap-2">
+                  <Briefcase className="w-3.5 h-3.5 text-cyan-400" /> Professional Experience & Impact
+                </h4>
+                
+                <div className="space-y-6">
+                  {activeTrack.experience.map((exp, expIdx) => (
+                    <div
+                      key={expIdx}
+                      className="bg-white/[0.02] border border-white/5 p-5 rounded-xl space-y-3"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-2.5">
+                        <div>
+                          <h5 className="text-sm font-bold text-white">{exp.role}</h5>
+                          <span className="text-xs font-mono text-cyan-400">{exp.company}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 bg-zinc-900/80 px-2.5 py-1 rounded border border-white/5">
+                          <Calendar className="w-3 h-3 text-zinc-500" />
+                          <span>{exp.period}</span>
+                        </div>
+                      </div>
+
+                      <ul className="space-y-2 pt-1">
+                        {exp.bullets.map((bullet, bIdx) => (
+                          <li key={bIdx} className="flex items-start gap-2.5 text-xs text-zinc-300 leading-relaxed">
+                            <span className="text-cyan-400 mt-1">▸</span>
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            ) : (
+              /* Fallback for tracks with simple highlight lists */
+              activeTrack.keyHighlights && (
+                <div className="space-y-3 pt-2">
+                  <h4 className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
+                    Engineering Highlights & Capabilities
+                  </h4>
+                  <div className="space-y-2.5">
+                    {activeTrack.keyHighlights.map((highlight, idx) => (
+                      <div key={idx} className="flex items-start gap-3 bg-white/[0.02] border border-white/5 p-3 rounded-xl">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <p className="text-xs sm:text-sm text-zinc-300">{highlight}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )
+            )}
           </div>
 
-          {/* Right Column: Skill Badges & PDF Action */}
-          <div className="bg-zinc-900/60 border border-white/5 rounded-xl p-5 space-y-6 flex flex-col justify-between h-full">
+          {/* Right Column: Core Tech Badges & PDF Download Action */}
+          <div className="bg-zinc-900/60 border border-white/5 rounded-xl p-5 space-y-6 flex flex-col justify-between lg:sticky lg:top-24">
             <div>
               <h4 className="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-3 flex items-center gap-2">
                 <FileText className="w-3.5 h-3.5 text-indigo-400" /> Core Tech Stack
@@ -105,7 +145,7 @@ export default function ResumeSwitcher() {
               </div>
             </div>
 
-            {/* PDF Download Button */}
+            {/* Resume PDF Download Link */}
             <div className="pt-4 border-t border-white/5 space-y-2">
               <a
                 href={activeTrack.pdfUrl}
@@ -117,7 +157,7 @@ export default function ResumeSwitcher() {
                 <ExternalLink className="w-3.5 h-3.5 opacity-60" />
               </a>
               <p className="text-[11px] text-zinc-500 text-center font-mono">
-                Updated version • Standard ATS-compliant PDF
+                Updated ATS-compliant PDF
               </p>
             </div>
 
